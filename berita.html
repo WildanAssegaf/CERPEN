@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warta Cerpen - SMP N 3 Kaliwungu</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--biru:#1d3f8f;--tinta:#17213d;--langit:#e3eeff;--merah:#c92f3a;--kuning:#ffc83d;--garis:#bcd0f2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.65 Andika,system-ui,sans-serif;overflow-wrap:anywhere}
+.wadah{max-width:960px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.2;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--merah);outline-offset:2px}
+header{background:var(--biru);color:#fff;padding:18px 0;border-bottom:8px solid var(--kuning)}
+header h1{font-size:clamp(2.2rem,9vw,3.6rem)}
+header h1 a{text-decoration:none}
+header p{margin:0}
+.alat{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:14px;padding-bottom:14px;border-bottom:2px solid var(--garis)}
+input,select{font:inherit;border:2px solid var(--garis);border-radius:8px;padding:8px 12px;background:#fff;color:inherit}
+input{flex:1;min-width:180px}
+.tulis{font-weight:700;color:var(--biru)}
+#info{margin:16px 0;padding:10px 14px;background:var(--langit);border-radius:8px}
+#info:empty{display:none}
+.berita{display:block;text-decoration:none}
+.berita:hover h2{text-decoration:underline}
+.berita h2{font-size:1.35rem;color:var(--biru)}
+.berita p{margin:6px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.penulis{font-size:.9rem;color:#56607a}
+#daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 30px;padding-bottom:20px}
+#daftar .berita{padding:20px 0;border-bottom:1px solid var(--garis)}
+#daftar .utama{grid-column:1/-1;background:var(--langit);padding:24px;margin-top:20px;border-radius:14px;border-bottom:0}
+.utama h2{font-size:clamp(1.8rem,5vw,2.6rem)}
+.utama p{-webkit-line-clamp:4}
+article{max-width:680px;margin:0 auto;padding:24px 0}
+article h2{font-size:clamp(2rem,6vw,2.8rem);color:var(--biru);margin:14px 0 6px}
+article .teks{white-space:pre-wrap;margin-top:20px;font-size:1.1rem}
+footer{background:var(--tinta);color:#fff;text-align:center;padding:22px 18px;margin-top:30px}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wadah">
+    <h1><a href="#">Warta Cerpen</a></h1>
+    <p>Karya siswa kelas 9 SMP Negeri 3 Kaliwungu</p>
+  </div>
+</header>
+
+<main class="wadah">
+  <div id="beranda">
+    <div class="alat">
+      <input id="cari" type="search" placeholder="Cari judul atau nama penulis" aria-label="Cari judul atau nama penulis">
+      <select id="kelas" aria-label="Pilih kelas"><option value="">Semua kelas</option></select>
+      <a class="tulis" href="index.html">Tulis cerpenmu</a>
+    </div>
+    <div id="info" role="status">Memuat cerpen...</div>
+    <div id="daftar"></div>
+  </div>
+  <article id="baca" hidden></article>
+</main>
+
+<footer>
+  <p><b>Dibuat oleh Tim Kokurikuler Kelas 9</b></p>
+  <p>SMP N 3 Kaliwungu</p>
+</footer>
+
+<script>
+/* ===== PENGATURAN: URL yang sama dengan di index.html ===== */
+const URL_SPREADSHEET = "";
+/* ========================================================== */
+
+// Hanya tampil selama URL belum diisi
+const CONTOH = [
+  {id:"contoh1", judul:"Contoh: Sepeda Tua Kakek", nama:"Penulis Contoh", kelas:"9A", waktu:"2026-11-27",
+   isi:"Pagi itu rantai sepeda Kakek lepas lagi. Raka hampir saja menyerah.\n\nIni hanya teks contoh. Cerpen siswa akan muncul di sini setelah guru menyetujuinya."},
+  {id:"contoh2", judul:"Contoh: Hujan di Jam Pulang", nama:"Penulis Contoh", kelas:"9B", waktu:"2026-11-26",
+   isi:"Hujan turun tepat saat bel pulang berbunyi. Nisa hanya punya satu payung.\n\nIni hanya teks contoh."},
+  {id:"contoh3", judul:"Contoh: Surat untuk Bu Guru", nama:"Penulis Contoh", kelas:"9C", waktu:"2026-11-25",
+   isi:"Dimas melipat kertas itu tiga kali sebelum berani menyerahkannya.\n\nIni hanya teks contoh."}
+];
+
+const $ = id => document.getElementById(id);
+let semua = [], siap = false;
+
+// Teks siswa selalu dipasang lewat textContent, tidak pernah sebagai HTML
+function buat(tag, teks, kelas){
+  const el = document.createElement(tag);
+  if (teks) el.textContent = teks;
+  if (kelas) el.className = kelas;
+  return el;
+}
+
+function keterangan(c){
+  const tgl = new Date(c.waktu);
+  const tanggal = isNaN(tgl) ? "" : ", " + tgl.toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"});
+  return "Oleh " + c.nama + " (" + c.kelas + ")" + tanggal;
+}
+
+function tampilkanDaftar(){
+  const q = $("cari").value.trim().toLowerCase(), k = $("kelas").value;
+  const hasil = semua.filter(c => (!k || c.kelas === k) && (c.judul + " " + c.nama).toLowerCase().includes(q));
+  $("daftar").replaceChildren(...hasil.map((c, i) => {
+    const a = buat("a", "", "berita" + (i === 0 && !q && !k ? " utama" : ""));
+    a.href = "#" + encodeURIComponent(c.id);
+    a.append(buat("h2", c.judul), buat("p", c.isi), buat("span", keterangan(c), "penulis"));
+    return a;
+  }));
+  $("info").textContent =
+    !URL_SPREADSHEET ? "Ini tampilan contoh. Halaman belum tersambung ke Spreadsheet." :
+    !semua.length ? "Belum ada cerpen yang tayang." :
+    !hasil.length ? "Tidak ada cerpen yang cocok. Coba kata lain atau pilih Semua kelas." : "";
+}
+
+function arahkan(){
+  if (!siap) return;
+  let id = "";
+  try{ id = decodeURIComponent(location.hash.slice(1)); }catch(e){}
+  const c = semua.find(x => x.id === id);
+  $("beranda").hidden = !!c;
+  $("baca").hidden = !c;
+  document.title = (c ? c.judul : "Warta Cerpen") + " - SMP N 3 Kaliwungu";
+  if (c){
+    const kembali = buat("a", "Kembali ke daftar cerpen", "tulis");
+    kembali.href = "#";
+    $("baca").replaceChildren(kembali, buat("h2", c.judul), buat("div", keterangan(c), "penulis"), buat("div", c.isi, "teks"));
+    scrollTo(0, 0);
+  }
+}
+
+async function muat(){
+  try{
+    if (URL_SPREADSHEET){
+      const hasil = await (await fetch(URL_SPREADSHEET)).json();
+      if (!hasil.ok) throw new Error(hasil.error);
+      semua = hasil.cerpen;
+    } else semua = CONTOH;
+  }catch(e){
+    console.error(e);
+    $("info").textContent = "Cerpen belum bisa dimuat. Periksa internet, lalu muat ulang halaman.";
+    return;
+  }
+  semua.sort((a, b) => String(b.waktu).localeCompare(String(a.waktu)));
+  [...new Set(semua.map(c => c.kelas))].sort().forEach(k => $("kelas").add(new Option(k, k)));
+  siap = true;
+  tampilkanDaftar();
+  arahkan();
+}
+
+$("cari").addEventListener("input", tampilkanDaftar);
+$("kelas").addEventListener("change", tampilkanDaftar);
+addEventListener("hashchange", arahkan);
+muat();
+</script>
+</body>
+</html>

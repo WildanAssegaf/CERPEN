@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft Cerpen Kelas 9 - SMP N 3 Kaliwungu</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--biru:#1d3f8f;--tinta:#17213d;--langit:#e3eeff;--kertas:#fff;--merah:#d93a45;--kuning:#ffc83d;--hijau:#17784a;--garis:#bcd0f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--langit);color:var(--tinta);font:17px/1.6 Andika,system-ui,sans-serif}
+.wadah{max-width:720px;margin:0 auto;padding:0 18px}
+h1,h2{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.15;margin:0}
+header{background:var(--biru);color:#fff;padding:20px 0 30px;border-bottom:8px solid var(--kuning)}
+.sekolah{margin:0 0 22px;font-weight:700}
+h1{font-size:clamp(2.1rem,8vw,3.3rem);font-weight:800}
+header p{max-width:34em}
+ol.langkah{display:flex;flex-wrap:wrap;gap:8px 40px;padding-left:20px;margin:16px 0 22px}
+.tombol{display:inline-block;font:800 1.15rem "Baloo 2",system-ui,sans-serif;background:var(--kuning);color:var(--tinta);border:0;border-bottom:4px solid #c99200;border-radius:12px;padding:10px 24px;cursor:pointer;text-decoration:none}
+.tombol:disabled{opacity:.6;cursor:wait}
+.tombol.polos{background:#fff;border:2px solid var(--biru);color:var(--biru)}
+section{margin:30px 0}
+h2{font-size:1.6rem;color:var(--biru);margin-bottom:10px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--garis);border-radius:10px;padding:10px 12px}
+:focus-visible{outline:3px solid var(--merah);outline-offset:2px}
+[aria-invalid="true"]{border-color:var(--merah);background-color:#fff3f3}
+.baris{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+details{background:#fff;border:2px dashed var(--biru);border-radius:12px;padding:10px 16px;margin-bottom:14px}
+summary{cursor:pointer;font-weight:700}
+details li{margin:6px 0}
+/* Penggaris kata: menempel di atas saat siswa menulis */
+.penggaris{position:sticky;top:0;z-index:2;background:var(--kertas);border:2px solid var(--biru);border-radius:12px;padding:8px 14px 6px;margin-bottom:10px}
+.angka{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.angka strong{font:800 1.5rem "Baloo 2",system-ui,sans-serif}
+.bilah{position:relative;height:20px;margin-top:4px;border-radius:5px;overflow:hidden;background:#fff3cf}
+.zona{position:absolute;top:0;bottom:0;left:42.857%;width:42.857%;background:#cdeeda}
+.isi-bilah{position:absolute;top:0;bottom:6px;left:0;width:0;background:var(--biru)}
+.bilah::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:repeating-linear-gradient(90deg,var(--tinta) 0 1px,transparent 1px 7.1428%)}
+.skala{position:relative;height:20px;font-size:.8rem}
+.skala span{position:absolute;transform:translateX(-50%)}
+.penggaris.pas{border-color:var(--hijau)}
+.penggaris.pas .isi-bilah{background:var(--hijau)}
+.penggaris.lebih{border-color:var(--merah)}
+.penggaris.lebih .isi-bilah{background:var(--merah)}
+/* Kertas buku tulis */
+textarea#isi{display:block;min-height:520px;resize:vertical;line-height:32px;padding:0 14px 0 52px;border-radius:4px;
+background:linear-gradient(90deg,transparent 40px,#f08a91 40px 42px,transparent 42px),repeating-linear-gradient(transparent 0 31px,var(--garis) 31px 32px) #fff;background-attachment:local}
+.kecil{font-size:.9rem;margin:6px 0 0}
+.cek{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.cek input{width:22px;height:22px;flex:none;margin-top:3px}
+.aksi{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+#pesan{margin-top:14px;padding:12px 16px;border-radius:10px;background:#fff;border-left:8px solid var(--biru);white-space:pre-line}
+#pesan.salah{border-color:var(--merah)}
+#pesan.sukses{border-color:var(--hijau);background:#e6f7ed}
+#pesan:empty{display:none}
+footer{background:var(--tinta);color:#fff;text-align:center;padding:22px 18px;margin-top:40px}
+footer p{margin:4px 0}
+@media (max-width:480px){.baris{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wadah">
+    <p class="sekolah">SMP Negeri 3 Kaliwungu</p>
+    <h1>Yuk, tulis cerpenmu!</h1>
+    <p>Tugas khusus siswa kelas 9. Panjang cerpen 300 sampai 600 kata.</p>
+    <ol class="langkah"><li>Isi nama</li><li>Tulis cerpen</li><li>Kirim</li></ol>
+    <a class="tombol" href="#formulir">Mulai menulis</a>
+    <a href="berita.html" style="color:#fff;margin-left:16px">Baca cerpen teman</a>
+  </div>
+</header>
+
+<main class="wadah">
+<form id="formulir" novalidate>
+  <section>
+    <h2>1. Siapa kamu?</h2>
+    <label for="nama">Nama lengkap</label>
+    <input id="nama" maxlength="80" autocomplete="name">
+    <div class="baris">
+      <div><label for="kelas">Kelas</label><select id="kelas"><option value="">Pilih kelas</option></select></div>
+      <div><label for="absen">Nomor absen</label><input id="absen" inputmode="numeric" maxlength="2"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Tulis cerpenmu</h2>
+    <details>
+      <summary>Bingung mulai dari mana? Buka ini</summary>
+      <ul>
+        <li><b>Awal:</b> siapa tokohnya, di mana, dan kapan?</li>
+        <li><b>Masalah:</b> apa yang membuat tokohmu bingung, sedih, atau tertantang?</li>
+        <li><b>Akhir:</b> bagaimana masalahnya selesai? Apa yang dipelajari tokohmu?</li>
+      </ul>
+    </details>
+    <label for="judul">Judul cerpen</label>
+    <input id="judul" maxlength="120">
+    <label for="isi">Isi cerpen</label>
+    <div class="penggaris" id="penggaris">
+      <div class="angka"><strong id="jumlah">0 kata</strong><span id="status">Ayo mulai. Target minimal 300 kata.</span></div>
+      <div class="bilah" aria-hidden="true"><div class="zona"></div><div class="isi-bilah" id="bilah"></div></div>
+      <div class="skala" aria-hidden="true"><span style="left:42.857%">300</span><span style="left:85.714%">600</span></div>
+    </div>
+    <textarea id="isi" maxlength="8000"></textarea>
+    <p class="kecil" id="simpan">Tulisanmu disimpan otomatis di perangkat ini.</p>
+  </section>
+
+  <section>
+    <h2>3. Kirim ke guru</h2>
+    <label class="cek"><input type="checkbox" id="asli"> Cerpen ini karyaku sendiri.</label>
+    <div class="aksi">
+      <button class="tombol" id="kirim" type="submit">Kirim cerpen</button>
+      <button class="tombol polos" id="salin" type="button">Salin cerpen</button>
+    </div>
+    <div id="pesan" role="status" aria-live="polite"></div>
+  </section>
+</form>
+</main>
+
+<footer>
+  <p><b>Dibuat oleh Tim Kokurikuler Kelas 9</b></p>
+  <p>SMP N 3 Kaliwungu</p>
+</footer>
+
+<script>
+/* ===== PENGATURAN: isi tiga baris ini (lihat PANDUAN.md) ===== */
+const PENGATURAN = {
+  urlSpreadsheet: "https://script.google.com/macros/s/AKfycbyISmGnIeWlu4A7X0VfFxjjso2vv4HrFqi5oLckMu5pX7vLZ7oen7SEvorDrvG_nmhj/exec",     // URL Web App Apps Script, berakhiran /exec
+  firebaseProjectId: "cerpen-9c2e9",  // contoh: cerpen-smpn3
+  firebaseApiKey: "AIzaSyBdVpiVLXFjTN98Pn674IvxBWOPDJ1amh4"      // Web API Key dari Firebase
+};
+const DAFTAR_KELAS = ["9A","9B","9C","9D","9E","9F","9G","9H"]; // sesuaikan
+/* ============================================================= */
+
+const MIN = 300, MAKS = 600, KUNCI = "draftCerpenSmpn3";
+const $ = id => document.getElementById(id);
+const KOLOM = ["nama","kelas","absen","judul","isi"];
+DAFTAR_KELAS.forEach(k => $("kelas").add(new Option(k, k)));
+
+function hitungKata(teks){
+  // Tanda baca yang berdiri sendiri tidak dihitung sebagai kata
+  return teks.split(/\s+/).filter(k => /[\p{L}\p{N}]/u.test(k)).length;
+}
+
+function perbaruiPenggaris(){
+  const n = hitungKata($("isi").value);
+  $("jumlah").textContent = n + " kata";
+  $("bilah").style.width = Math.min(n / 700 * 100, 100) + "%";
+  $("penggaris").className = "penggaris" + (n > MAKS ? " lebih" : n >= MIN ? " pas" : "");
+  $("status").textContent =
+    n === 0 ? "Ayo mulai. Target minimal 300 kata." :
+    n < MIN ? "Kurang " + (MIN - n) + " kata lagi." :
+    n <= MAKS ? "Sudah pas, boleh dikirim." :
+    "Kelebihan " + (n - MAKS) + " kata. Kurangi dulu.";
+}
+
+function ambilIsian(){
+  return Object.fromEntries(KOLOM.map(k => [k, $(k).value.trim()]));
+}
+
+function simpanDraft(){
+  try{
+    localStorage.setItem(KUNCI, JSON.stringify(ambilIsian()));
+    $("simpan").textContent = "Tersimpan otomatis di perangkat ini.";
+  }catch(e){
+    $("simpan").textContent = "Perangkat ini tidak bisa menyimpan otomatis. Pakai tombol Salin cerpen.";
+  }
+}
+
+try{
+  const lama = JSON.parse(localStorage.getItem(KUNCI) || "{}");
+  KOLOM.forEach(k => { if (lama[k]) $(k).value = lama[k]; });
+}catch(e){}
+perbaruiPenggaris();
+
+$("formulir").addEventListener("input", e => {
+  e.target.removeAttribute("aria-invalid");
+  perbaruiPenggaris();
+  simpanDraft();
+});
+
+function pesan(teks, jenis){
+  $("pesan").textContent = teks;
+  $("pesan").className = jenis || "";
+}
+
+function periksa(d){
+  const n = hitungKata(d.isi);
+  const aturan = [
+    ["nama", d.nama.length >= 3, "Isi nama lengkapmu dulu."],
+    ["kelas", d.kelas, "Pilih kelasmu dulu."],
+    ["absen", /^[1-9]\d?$/.test(d.absen), "Isi nomor absen dengan angka."],
+    ["judul", d.judul, "Beri judul cerpenmu."],
+    ["isi", n >= MIN && n <= MAKS, "Cerpen harus 300 sampai 600 kata. Sekarang " + n + " kata."],
+    ["asli", $("asli").checked, "Centang pernyataan bahwa cerpen ini karyamu sendiri."]
+  ];
+  const gagal = aturan.find(a => !a[1]);
+  if (!gagal) return true;
+  $(gagal[0]).setAttribute("aria-invalid", "true");
+  $(gagal[0]).focus();
+  pesan(gagal[2], "salah");
+  return false;
+}
+
+async function ambilDenganBatas(url, opsi){
+  const pengendali = new AbortController();
+  const batas = setTimeout(() => pengendali.abort(), 20000);
+  try{ return await fetch(url, {...opsi, signal: pengendali.signal}); }
+  finally{ clearTimeout(batas); }
+}
+
+async function kirimSpreadsheet(data){
+  // text/plain agar Apps Script menerima tanpa pemeriksaan CORS tambahan
+  const res = await ambilDenganBatas(PENGATURAN.urlSpreadsheet, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify(data)
+  });
+  const hasil = await res.json();
+  if (!hasil.ok) throw new Error(hasil.error || "Spreadsheet menolak data");
+}
+
+async function kirimFirebase(data, pernahPutus){
+  const url = "https://firestore.googleapis.com/v1/projects/" +
+    encodeURIComponent(PENGATURAN.firebaseProjectId) +
+    "/databases/(default)/documents/cerpen?documentId=" + data.id +
+    "&key=" + encodeURIComponent(PENGATURAN.firebaseApiKey);
+  const teks = v => ({stringValue: v});
+  const res = await ambilDenganBatas(url, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({fields: {
+      nama: teks(data.nama), kelas: teks(data.kelas), absen: teks(data.absen),
+      judul: teks(data.judul), isi: teks(data.isi),
+      jumlahKata: {integerValue: String(data.jumlahKata)},
+      dikirim: {timestampValue: data.dikirim}
+    }})
+  });
+  // 409 = sudah tersimpan. 403 setelah koneksi putus = kiriman sebelumnya sudah masuk.
+  if (res.ok || res.status === 409 || (res.status === 403 && pernahPutus)) return;
+  throw new Error("Firebase menolak data (" + res.status + ")");
+}
+
+/* Kiriman terakhir diingat, supaya "coba lagi" tidak membuat data ganda */
+let kiriman = null;
+
+$("formulir").addEventListener("submit", async e => {
+  e.preventDefault();
+  const d = ambilIsian();
+  if (!periksa(d)) return;
+
+  if (Object.values(PENGATURAN).some(v => !v)){
+    pesan("Cerpen BELUM terkirim. Halaman ini belum tersambung ke Firebase dan Spreadsheet. Beri tahu gurumu.", "salah");
+    return;
+  }
+
+  const sidik = JSON.stringify(d);
+  if (!kiriman || kiriman.sidik !== sidik){
+    kiriman = {sidik, sheet: false, fire: false, firePutus: false, data: {
+      ...d,
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10),
+      jumlahKata: hitungKata(d.isi),
+      dikirim: new Date().toISOString()
+    }};
+  }
+  const k = kiriman;
+  if (k.sheet && k.fire){ pesan("Cerpen ini sudah terkirim.", "sukses"); return; }
+
+  $("kirim").disabled = true;
+  $("kirim").textContent = "Mengirim...";
+  pesan("Sedang mengirim. Jangan tutup halaman ini.");
+
+  await Promise.all([
+    k.sheet || kirimSpreadsheet(k.data).then(() => k.sheet = true).catch(err => console.error(err)),
+    k.fire || kirimFirebase(k.data, k.firePutus).then(() => k.fire = true).catch(err => {
+      if (err.name === "AbortError" || err.name === "TypeError") k.firePutus = true;
+      console.error(err);
+    })
+  ]);
+
+  $("kirim").disabled = false;
+  $("kirim").textContent = "Kirim cerpen";
+
+  if (k.sheet && k.fire){
+    pesan("Cerpen terkirim. Terima kasih, " + k.data.nama + "!\nKode bukti: " + k.data.id + " (foto layar ini).", "sukses");
+  } else if (k.sheet || k.fire){
+    pesan("Cerpen baru tersimpan sebagian. Tekan Kirim cerpen sekali lagi.", "salah");
+  } else {
+    pesan("Cerpen belum terkirim. Periksa internetmu, lalu tekan Kirim cerpen lagi. Tulisanmu tetap aman.", "salah");
+  }
+});
+
+$("salin").addEventListener("click", async () => {
+  const d = ambilIsian();
+  try{
+    await navigator.clipboard.writeText(d.judul + "\n" + d.nama + " - " + d.kelas + "\n\n" + d.isi);
+    pesan("Cerpen sudah disalin.", "sukses");
+  }catch(e){
+    $("isi").select();
+    pesan("Tidak bisa menyalin otomatis. Teks sudah dipilih, tekan Salin di perangkatmu.", "salah");
+  }
+});
+</script>
+</body>
+</html>
